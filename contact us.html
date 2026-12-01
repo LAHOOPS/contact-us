@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CONTACT US | LA HOOPS</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500&family=Space+Grotesk:wght@400;500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#000; --fg:#fff; --grey:#9a9a9a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+
+  /* ===== HIDDEN SCROLLBAR (page still scrolls) ===== */
+  html, body, textarea { -ms-overflow-style:none; scrollbar-width:none; }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  textarea::-webkit-scrollbar { display:none; width:0; height:0; }
+
+  body {
+    background:var(--bg); color:var(--fg);
+    font-family:'Space Grotesk', Arial, sans-serif;
+    overflow-x:hidden;
+  }
+  body::before {
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(circle at 50% 120%, transparent 0 28%, rgba(255,255,255,.08) 28.2% 28.8%, transparent 29%),
+      linear-gradient(90deg, transparent 49.9%, rgba(255,255,255,.05) 50% 50.2%, transparent 50.3%);
+  }
+
+  /* ===== HEADER ===== */
+  .site-header{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    height:60px;padding:0 16px;background:#000;border-bottom:1px solid #222;
+    font-family:Oswald,"Arial Narrow",sans-serif}
+  .site-header .logo{flex:none;display:flex;align-items:center;color:#fff;text-decoration:none;font-size:22px}
+  .site-header .logo svg{height:36px;width:auto;display:block}
+  .site-header nav{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .site-header nav::-webkit-scrollbar{display:none}
+  .site-header nav a{white-space:nowrap;color:#fff;text-decoration:none;font-size:14px;letter-spacing:1px;
+    padding:6px 11px;border:1px solid transparent;transition:background .2s,color .2s}
+  .site-header nav a:hover,.site-header nav a:focus-visible{border-color:#fff;outline:none}
+  .site-header nav a.active{background:#fff;color:#000}
+  @media (max-width:600px){
+    .site-header{gap:8px;padding:0 8px}
+    .site-header .logo svg{height:26px}
+    .site-header nav a{font-size:12px;padding:5px 8px}
+  }
+
+  /* ===== PAGE ===== */
+  .hero { padding:60px 5vw 20px; max-width:1100px; margin:0 auto; }
+  .hero h1 {
+    font-family:'Anton',sans-serif; text-transform:uppercase;
+    font-size:clamp(3.2rem, 13vw, 9rem); line-height:.92; letter-spacing:.01em;
+  }
+  .hero h1 em { font-style:normal; -webkit-text-stroke:2px #fff; color:transparent; }
+  .tag { font-family:'Permanent Marker',cursive; font-size:1.4rem; margin-top:14px; display:inline-block; transform:rotate(-3deg); background:#fff; color:#000; padding:4px 14px; }
+
+  .about { max-width:1100px; margin:50px auto 0; padding:0 5vw; }
+  .about .card { border:3px solid #fff; padding:28px; box-shadow:10px 10px 0 #fff; }
+  .about h2 { font-family:'Anton',sans-serif; font-size:2rem; letter-spacing:.05em; margin-bottom:12px; }
+  .about p { font-size:1.2rem; line-height:1.6; color:#e8e8e8; }
+
+  .contact { max-width:1100px; margin:80px auto; padding:0 5vw; }
+  .contact h2 { font-family:'Anton',sans-serif; font-size:clamp(2.4rem,8vw,5rem); text-transform:uppercase; line-height:1; }
+  .contact .sub { font-family:'Permanent Marker',cursive; color:var(--grey); margin:10px 0 30px; font-size:1.2rem; }
+
+  form { display:grid; gap:22px; max-width:760px; }
+  label { display:block; font-family:'Anton',sans-serif; letter-spacing:.08em; font-size:1.05rem; margin-bottom:8px; text-transform:uppercase; }
+  input, select, textarea {
+    width:100%; background:#000; color:#fff; border:3px solid #fff; border-radius:0;
+    padding:16px; font:500 1.05rem 'Space Grotesk',sans-serif; outline:none;
+    transition:transform .15s, box-shadow .15s;
+  }
+  textarea { min-height:190px; resize:vertical; }
+  input::placeholder, textarea::placeholder { color:#777; }
+  input:focus, select:focus, textarea:focus { transform:translate(-4px,-4px); box-shadow:6px 6px 0 #fff; }
+  select { appearance:none; background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%); background-position:calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size:6px 6px; background-repeat:no-repeat; }
+  .hp { position:absolute; left:-9999px; opacity:0; height:0; }
+
+  button {
+    font-family:'Anton',sans-serif; font-size:1.6rem; letter-spacing:.1em; text-transform:uppercase;
+    background:#fff; color:#000; border:3px solid #fff; padding:18px 30px; cursor:pointer;
+    transition:transform .15s, box-shadow .15s;
+  }
+  button:hover { transform:translate(-4px,-4px); box-shadow:8px 8px 0 #777; }
+  button:active { transform:translate(0,0); box-shadow:none; }
+  button:disabled { opacity:.6; cursor:wait; }
+
+  #status { font-family:'Permanent Marker',cursive; font-size:1.3rem; min-height:1.6em; }
+  .success { border:3px dashed #fff; padding:28px; max-width:760px; display:none; }
+  .success h3 { font-family:'Anton',sans-serif; font-size:2.4rem; margin-bottom:8px; }
+
+  footer { text-align:center; padding:40px 5vw 60px; color:var(--grey); font-size:.85rem; line-height:1.6; border-top:1px solid #333; }
+  footer p { max-width:760px; margin:0 auto; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="#" data-page="home">
+    <svg viewBox="0 0 622 174" role="img" aria-label="LA HOOPS">
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#bbb"/><stop offset="1" stop-color="#eee"/>
+      </linearGradient>
+      <path fill="url(#g)" fill-rule="evenodd" d="M1,3 6,86 2,106 2,121 4,142 8,150 21,154 40,154 70,151 86,152 87,153 89,164 94,168 110,173 127,173 130,171 132,166 133,150 137,131 140,127 144,126 148,130 147,162 150,170 158,172 174,174 184,172 191,167 193,155 181,95 176,46 173,38 166,31 159,27 146,25 130,26 117,30 112,36 107,50 103,78 97,102 78,100 61,103 55,108 53,120 50,122 47,118 47,108 50,101 51,48 56,26 56,5 52,0 36,2 30,0 17,0ZM144,73 146,102 141,104 138,101Z"/>
+      <path fill="#fff" fill-rule="evenodd" d="M217,70 201,168 220,168 228,124 262,124 262,130 256,168 275,168 290,70 271,70 264,108 230,108 230,106 236,70ZM365,70 352,67 330,69 311,80 299,93 291,111 289,122 289,135 294,151 299,158 307,165 324,170 336,170 348,168 365,158 379,142 387,122 388,110 387,96 379,80ZM352,87 363,95 368,107 368,117 363,132 358,140 346,149 333,152 320,149 313,142 310,134 309,121 313,107 319,97 332,88 342,86ZM464,70 452,67 430,69 412,79 399,92 391,110 388,129 390,142 393,150 404,163 412,168 424,170 436,170 448,168 467,156 480,140 487,120 487,98 480,82 472,74ZM454,88 462,95 467,105 467,120 462,134 454,143 444,150 432,152 420,149 413,142 409,132 409,119 413,106 422,94 432,88 441,86ZM548,74 534,70 501,70 486,168 505,167 512,131 526,131 536,129 544,124 551,117 556,106 558,92 555,81ZM519,85 534,88 537,91 538,98 535,108 530,113 514,115 514,111ZM609,69 601,67 584,69 571,79 565,89 563,98 565,111 572,119 591,128 595,132 596,138 593,146 585,153 574,152 568,146 564,140 553,149 551,152 553,156 565,168 576,170 593,168 606,158 613,148 616,132 614,120 606,112 586,102 583,96 586,88 592,84 602,84 610,91 622,77Z"/>
+    </svg>
+  </a>
+  <nav>
+    <a href="#" data-page="home">HOME</a>
+    <a href="#" data-page="news">NEWS</a>
+    <a href="#" data-page="wnba">WNBA</a>
+    <a href="#" data-page="unrivaled">UNRIVALED</a>
+    <a href="#" data-page="projectb">PROJECT B</a>
+    <a href="#" data-page="euro">EURO</a>
+    <a href="#" data-page="contact" class="active">CONTACT US</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Let's <em>talk</em><br>hoops.</h1>
+  <div class="tag">partnerships • collabs • inquiries</div>
+</section>
+
+<section class="about">
+  <div class="card">
+    <h2>ABOUT US</h2>
+    <p>An independent women's basketball media and journalism platform, blending sports journalism, visual storytelling and interactive digital experiences.</p>
+  </div>
+</section>
+
+<section class="contact">
+  <h2>Contact us</h2>
+  <p class="sub">slide into our inbox ↓</p>
+
+  <form id="form">
+    <input type="hidden" name="access_key" value="121c6b31-661d-4418-a272-413923638082">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+
+    <div>
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" placeholder="who's this?" required>
+    </div>
+
+    <div>
+      <label for="email">Your email</label>
+      <input id="email" name="email" type="email" placeholder="so we can hit you back" required>
+    </div>
+
+    <div>
+      <label for="topic">Inquiry</label>
+      <select id="topic" name="topic" required>
+        <option value="" disabled selected>pick a topic</option>
+        <option>Partnership</option>
+        <option>Collaboration</option>
+        <option>Press / Media</option>
+        <option>Sponsorship</option>
+        <option>Feedback</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="message">Message</label>
+      <textarea id="message" name="message" placeholder="tell us everything..." required></textarea>
+    </div>
+
+    <button type="submit" id="send">Send it 🏀</button>
+    <div id="status"></div>
+  </form>
+
+  <div class="success" id="success">
+    <h3>MESSAGE SENT!</h3>
+    <p>Thanks for reaching out to LA HOOPS. We'll get back to you soon.</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 LA Hoops. All rights reserved. LA Hoops is an independent basketball platform and is not affiliated with or endorsed by any league, team, player, or media organization.</p>
+</footer>
+
+<script>
+  // ===== HEADER LINKS: PUT YOUR LINKS HERE (between the quotes) =====
+  const LINKS = {
+    home: "",
+    news: "",
+    wnba: "",
+    unrivaled: "",
+    projectb: "",
+    euro: "",
+    contact: ""
+  };
+
+  const navItems = document.querySelectorAll(".site-header nav a");
+  document.querySelectorAll(".site-header a[data-page]").forEach(a => {
+    const page = a.dataset.page;
+    if (LINKS[page]) { a.href = LINKS[page]; a.target = "_top"; }
+    a.addEventListener("click", e => {
+      if (!LINKS[page]) e.preventDefault();
+      navItems.forEach(i => i.classList.toggle("active", i.dataset.page === page));
+    });
+  });
+
+  // ===== CONTACT FORM =====
+  const ACCESS_KEY = "121c6b31-661d-4418-a272-413923638082";
+
+  const form = document.getElementById("form");
+  const btn = document.getElementById("send");
+  const statusEl = document.getElementById("status");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+    statusEl.textContent = "";
+
+    const data = Object.fromEntries(new FormData(form).entries());
+    const payload = {
+      access_key: ACCESS_KEY,
+      subject: "LA HOOPS Inquiry: " + data.topic,
+      from_name: "LA HOOPS Website",
+      name: data.name,
+      email: data.email,
+      topic: data.topic,
+      message: data.message,
+      botcheck: data.botcheck || ""
+    };
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (json.success) {
+        form.style.display = "none";
+        document.getElementById("success").style.display = "block";
+      } else {
+        throw new Error(json.message || "Something went wrong");
+      }
+    } catch (err) {
+      statusEl.textContent = "oops, that didn't send. try again!";
+      btn.disabled = false;
+      btn.textContent = "Send it 🏀";
+    }
+  });
+</script>
+</body>
+</html>
